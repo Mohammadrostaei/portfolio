@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پرتفولیو | کارشناس کمپین دیجیتال</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#2563EB;--primary-light:#EFF6FF;--primary-dark:#1D4ED8;
+  --accent:#7C3AED;--text:#0F172A;--text-sub:#64748B;
+  --border:#E2E8F0;--bg:#F8FAFF;--white:#fff;
+  --shadow:0 8px 32px rgba(37,99,235,.10);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Vazirmatn',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;background:rgba(255,255,255,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);z-index:100}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 5%}
+.logo{font-weight:800;font-size:1rem;color:var(--primary);letter-spacing:-.3px}
+.logo span{color:var(--text)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:.875rem;color:var(--text-sub);font-weight:500;transition:.2s}
+.nav-links a:hover{color:var(--primary)}
+.nav-cta{background:var(--primary);color:#fff!important;padding:8px 20px;border-radius:8px;font-weight:600!important}
+.nav-cta:hover{background:var(--primary-dark)!important}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;place-items:center;padding:100px 5% 60px;position:relative;overflow:hidden;background:#fff}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.18}
+.blob1{width:500px;height:500px;background:var(--primary);top:-100px;left:-100px}
+.blob2{width:400px;height:400px;background:var(--accent);bottom:-80px;right:-60px}
+.blob3{width:300px;height:300px;background:#06B6D4;top:40%;right:20%}
+.hero-grid{max-width:1100px;width:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);color:var(--text-sub);background:#fff;padding:5px 14px;border-radius:100px;font-size:.78rem;font-weight:600;margin-bottom:24px}
+.chip-dot{width:7px;height:7px;border-radius:50%;background:#22C55E;animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+h1{font-size:3rem;font-weight:800;line-height:1.25;letter-spacing:-.5px;margin-bottom:18px}
+.word-primary{color:var(--primary)}
+.word-accent{color:var(--accent)}
+.hero-sub{color:var(--text-sub);font-size:1rem;margin-bottom:36px;max-width:440px;line-height:1.8}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:10px;font-weight:700;font-size:.9rem;transition:.2s;cursor:pointer;border:none;font-family:inherit}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,99,235,.3)}
+.btn-ghost{border:1.5px solid var(--border);color:var(--text);background:#fff}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+
+/* HERO CARD */
+.hero-visual{display:flex;flex-direction:column;gap:16px}
+.hv-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.hv-top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.hv-avatar{width:42px;height:42px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1rem;flex-shrink:0}
+.hv-name{font-weight:700;font-size:.95rem}
+.hv-role{font-size:.78rem;color:var(--text-sub)}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{background:var(--bg);border-radius:12px;padding:14px 10px;text-align:center}
+.kpi-num{font-size:1.5rem;font-weight:800;color:var(--primary);line-height:1}
+.kpi-num.g{color:#059669}
+.kpi-label{font-size:.7rem;color:var(--text-sub);margin-top:4px}
+.hv-card2{background:var(--primary);border-radius:20px;padding:20px 24px;color:#fff}
+.hv2-title{font-size:.8rem;opacity:.7;margin-bottom:10px;font-weight:500}
+.tool-pills{display:flex;flex-wrap:wrap;gap:6px}
+.tp{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:#fff;padding:4px 12px;border-radius:6px;font-size:.75rem;font-weight:600}
+.hv-card3{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+.bar-wrap{flex:1;margin-right:20px}
+.bar-label{font-size:.78rem;color:var(--text-sub);margin-bottom:6px}
+.bar-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.trend{font-weight:700;color:#059669;font-size:.9rem;white-space:nowrap}
+
+/* SECTIONS */
+section{padding:88px 5%}
+.si{max-width:1100px;margin:auto}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:2px;color:var(--primary);text-transform:uppercase;margin-bottom:8px}
+.sec-title{font-size:1.9rem;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}
+.sec-sub{color:var(--text-sub);font-size:.95rem;max-width:500px}
+.rule{width:40px;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:2px;margin:14px 0 52px}
+
+/* ABOUT */
+#about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.about-text p{color:var(--text-sub);font-size:.95rem;margin-bottom:14px}
+.skills-list{display:flex;flex-direction:column;gap:18px}
+.sk-row label{display:flex;justify-content:space-between;font-size:.85rem;font-weight:600;margin-bottom:7px}
+.sk-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.sk-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+
+/* CAMPAIGNS */
+#campaigns{background:var(--bg)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.cc{background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:.25s}
+.cc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.cc-stripe{height:3px}
+.s-blue{background:linear-gradient(90deg,var(--primary),var(--accent))}
+.s-green{background:linear-gradient(90deg,#10B981,#06B6D4)}
+.s-amber{background:linear-gradient(90deg,#F59E0B,#EF4444)}
+.cc-body{padding:24px}
+.cc-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cc-tag{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:100px}
+.t-blue{background:var(--primary-light);color:var(--primary)}
+.t-green{background:#ECFDF5;color:#059669}
+.t-amber{background:#FFFBEB;color:#D97706}
+.cc-date{font-size:.72rem;color:var(--text-sub)}
+.cc h3{font-size:1rem;font-weight:700;margin-bottom:6px}
+.cc p{font-size:.85rem;color:var(--text-sub);margin-bottom:18px}
+.cc-metrics{display:flex;gap:10px}
+.cm{flex:1;background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+.cm-val{font-weight:800;font-size:1.05rem}
+.cm-key{font-size:.68rem;color:var(--text-sub);margin-top:2px}
+.blue{color:var(--primary)}.green{color:#059669}.amber{color:#D97706}
+
+/* SKILLS */
+#skills{background:#fff}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.sc{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:22px 20px;transition:.2s}
+.sc:hover{border-color:var(--primary);background:var(--primary-light);transform:translateY(-2px)}
+.sc-icon{width:36px;height:36px;border-radius:10px;background:#fff;border:1px solid var(--border);display:grid;place-items:center;margin-bottom:14px}
+/* SVG icons */
+.sc h4{font-size:.9rem;font-weight:700;margin-bottom:3px}
+.sc p{font-size:.75rem;color:var(--text-sub)}
+
+/* CONTACT */
+#contact{background:linear-gradient(135deg,#1E3A8A 0%,#4C1D95 100%)}
+#contact .eyebrow{color:rgba(255,255,255,.6)}
+#contact .sec-title{color:#fff}
+#contact .sec-sub{color:rgba(255,255,255,.65)}
+#contact .rule{background:rgba(255,255,255,.3)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.c-links{display:flex;flex-direction:column;gap:12px}
+.c-item{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:16px 20px;border-radius:14px;transition:.2s;color:#fff}
+.c-item:hover{background:rgba(255,255,255,.15)}
+.c-icon{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex-shrink:0}
+.c-label{font-size:.72rem;opacity:.6;margin-bottom:2px}
+.c-val{font-weight:600;font-size:.9rem}
+.c-form{display:flex;flex-direction:column;gap:12px}
+.cf{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;padding:13px 16px;border-radius:10px;font-family:inherit;font-size:.88rem;outline:none;transition:.2s}
+.cf::placeholder{color:rgba(255,255,255,.4)}
+.cf:focus{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.14)}
+textarea.cf{resize:vertical;min-height:96px}
+.btn-white{background:#fff;color:var(--primary);padding:13px;border-radius:10px;font-weight:700;font-size:.9rem;border:none;cursor:pointer;font-family:inherit;width:100%;transition:.2s}
+.btn-white:hover{background:#EFF6FF}
+
+footer{text-align:center;padding:24px;background:#fff;border-top:1px solid var(--border);font-size:.82rem;color:var(--text-sub)}
+
+@media(max-width:768px){
+  .hero-grid,.about-grid,.contact-wrap{grid-template-columns:1fr}
+  h1{font-size:2.1rem}
+  .hero-visual{order:-1}
+  .kpi-row{grid-template-columns:repeat(3,1fr)}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo"><span>کمپین</span>دیجیتال</div>
+    <ul class="nav-links">
+      <li><a href="#about">درباره من</a></li>
+      <li><a href="#campaigns">نمونه کارها</a></li>
+      <li><a href="#skills">مهارت‌ها</a></li>
+      <li><a href="#contact" class="nav-cta">تماس</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg">
+    <div class="hero-blob blob1"></div>
+    <div class="hero-blob blob2"></div>
+    <div class="hero-blob blob3"></div>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <div class="chip"><span class="chip-dot"></span> آماده همکاری از الان</div>
+      <h1>رشد کسب‌وکار<br>با <span class="word-primary">کمپین</span><br><span class="word-accent">دیجیتال</span> هدفمند</h1>
+      <p class="hero-sub">طراحی و اجرای کمپین‌هایی که بر پایه داده تصمیم می‌گیرند، نه حدس. از Google Ads تا Meta — نتیجه واقعی.</p>
+      <div class="hero-btns">
+        <a href="#campaigns" class="btn btn-primary">مشاهده نمونه کارها</a>
+        <a href="#contact" class="btn btn-ghost">تماس بگیرید</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!-- KPI Card -->
+      <div class="hv-card">
+        <div class="hv-top">
+          <div class="hv-avatar">ک</div>
+          <div><div class="hv-name">کارشناس کمپین دیجیتال</div><div class="hv-role">Performance Marketing</div></div>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-num">+۱۵</div><div class="kpi-label">کمپین اجراشده</div></div>
+          <div class="kpi"><div class="kpi-num">۳.۲×</div><div class="kpi-label">میانگین ROAS</div></div>
+          <div class="kpi"><div class="kpi-num g">۴۰٪</div><div class="kpi-label">کاهش CPA</div></div>
+        </div>
+      </div>
+      <!-- Tools Card -->
+      <div class="hv-card2">
+        <div class="hv2-title">ابزارهایی که باهاشون کار می‌کنم</div>
+        <div class="tool-pills">
+          <span class="tp">Google Ads</span><span class="tp">Meta Ads</span>
+          <span class="tp">GA4</span><span class="tp">SEO</span>
+          <span class="tp">Mailchimp</span><span class="tp">Canva</span>
+        </div>
+      </div>
+      <!-- Trend bar -->
+      <div class="hv-card3">
+        <div class="bar-wrap">
+          <div class="bar-label">رشد ترافیک ارگانیک — آخرین پروژه</div>
+          <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+        </div>
+        <div class="trend">+۲۸۰٪</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="si">
+    <div class="eyebrow">About Me</div>
+    <h2 class="sec-title">درباره من</h2>
+    <div class="rule"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>من یک کارشناس کمپین دیجیتال هستم که با ترکیب داده‌محوری و خلاقیت، کمپین‌هایی طراحی می‌کنم که نتایج واقعی می‌آورند.</p>
+        <p>تخصص اصلی من در اجرای تبلیغات پرفورمنس، مدیریت بودجه و بهینه‌سازی مستمر است. در استارت‌آپ‌ها و کسب‌وکارهای کوچک تجربه کار داشته‌ام.</p>
+        <p>همیشه یاد می‌گیرم، آزمون می‌کنم و بهتر می‌شوم.</p>
+        <a href="#contact" class="btn btn-primary" style="margin-top:24px">دانلود رزومه</a>
+      </div>
+      <div class="skills-list">
+        <div class="sk-row"><label><span>Google Ads / PPC</span><span>85%</span></label><div class="sk-track"><div class="sk-fill" style="width:85%"></div></div></div>
+        <div class="sk-row"><label><span>Meta Ads</span><span>80%</span></label><div class="sk-track"><div class="sk-fill" style="width:80%"></div></div></div>
+        <div class="sk-row"><label><span>SEO و محتوا</span><span>75%</span></label><div class="sk-track"><div class="sk-fill" style="width:75%"></div></div></div>
+        <div class="sk-row"><label><span>تحلیل داده / GA4</span><span>70%</span></label><div class="sk-track"><div class="sk-fill" style="width:70%"></div></div></div>
+        <div class="sk-row"><label><span>ایمیل مارکتینگ</span><span>65%</span></label><div class="sk-track"><div class="sk-fill" style="width:65%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAIGNS -->
+<section id="campaigns">
+  <div class="si">
+    <div class="eyebrow">Portfolio</div>
+    <h2 class="sec-title">نمونه کمپین‌ها</h2>
+    <div class="rule"></div>
+    <div class="cg">
+      <div class="cc">
+        <div class="cc-stripe s-blue"></div>
+        <div class="cc-body">
+          <div class="cc-meta"><span class="cc-tag t-blue">Google Ads</span><span class="cc-date">بهار ۱۴۰۳</span></div>
+          <h3>کمپین جذب لید برای SaaS B2B</h3>
+          <p>بهینه‌سازی کمپین سرچ برای یک استارت‌آپ نرم‌افزاری با هدف کاهش هزینه جذب و افزایش کیفیت لیدها.</p>
+          <div class="cc-metrics">
+            <div class="cm"><div class="cm-val blue">۴۲٪</div><div class="cm-key">کاهش CPA</div></div>
+            <div class="cm"><div class="cm-val blue">۳.۸×</div><div class="cm-key">ROAS</div></div>
+            <div class="cm"><div class="cm-val blue">۱۲۰+</div><div class="cm-key">لید / ماه</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cc">
+        <div class="cc-stripe s-green"></div>
+        <div class="cc-body">
+          <div class="cc-meta"><span class="cc-tag t-green">Meta Ads</span><span class="cc-date">زمستان ۱۴۰۲</span></div>
+          <h3>برندینگ اینستاگرام برای فروشگاه مد</h3>
+          <p>راه‌اندازی کمپین آگاهی از برند و ریتارگتینگ برای یک برند پوشاک محلی با بودجه محدود.</p>
+          <div class="cc-metrics">
+            <div class="cm"><div class="cm-val green">+۸K</div><div class="cm-key">فالوور</div></div>
+            <div class="cm"><div class="cm-val green">۵.۲٪</div><div class="cm-key">CTR</div></div>
+            <div class="cm"><div class="cm-val green">۲.۱×</div><div class="cm-key">ROAS</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cc">
+        <div class="cc-stripe s-amber"></div>
+        <div class="cc-body">
+          <div class="cc-meta"><span class="cc-tag t-amber">SEO + محتوا</span><span class="cc-date">پاییز ۱۴۰۲</span></div>
+          <h3>رشد ارگانیک وبسایت کلینیک</h3>
+          <p>استراتژی محتوا و بهینه‌سازی سئو برای یک کلینیک زیبایی که در گوگل دیده نمی‌شد.</p>
+          <div class="cc-metrics">
+            <div class="cm"><div class="cm-val amber">+۲۸۰٪</div><div class="cm-key">ترافیک</div></div>
+            <div class="cm"><div class="cm-val amber">۱۲</div><div class="cm-key">کیورد اول</div></div>
+            <div class="cm"><div class="cm-val amber">۶ ماه</div><div class="cm-key">بازه</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="si">
+    <div class="eyebrow">Skills & Tools</div>
+    <h2 class="sec-title">مهارت‌ها و ابزارها</h2>
+    <div class="rule"></div>
+    <div class="sg">
+
+      <div class="sc">
+        <div class="sc-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h4>Google Ads</h4><p>Search, Display, YouTube</p>
+      </div>
+
+      <div class="sc">
+        <div class="sc-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg>
+        </div>
+        <h4>Meta Ads</h4><p>Facebook & Instagram</p>
+      </div>
+
+      <div class="sc">
+        <div class="sc-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <h4>SEO</h4><p>On-page, Keyword Research</p>
+      </div>
+
+      <div class="sc">
+        <div class="sc-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <h4>Google Analytics 4</h4><p>تحلیل و گزارش‌گیری</p>
+      </div>
+
+      <div class="sc">
+        <div class="sc-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <h4>Email Marketing</h4><p>Mailchimp, سگمنت‌بندی</p>
+      </div>
+
+      <div class="sc">
+        <div class="sc-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h4>Canva / Creative</h4><p>طراحی کریتیو کمپین</p>
+      </div>
+
+      <div class="sc">
+        <div class="sc-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h4>Social Media</h4><p>استراتژی و محتوا</p>
+      </div>
+
+      <div class="sc">
+        <div class="sc-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h4>A/B Testing</h4><p>بهینه‌سازی مستمر</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="si">
+    <div class="eyebrow">Contact</div>
+    <h2 class="sec-title">بیایید همکاری کنیم</h2>
+    <div class="rule"></div>
+    <div class="contact-wrap">
+      <div class="c-links">
+        <a class="c-item" href="mailto:your@email.com">
+          <div class="c-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div><div class="c-label">ایمیل</div><div class="c-val">your@email.com</div></div>
+        </a>
+        <a class="c-item" href="#">
+          <div class="c-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div><div class="c-label">لینکدین</div><div class="c-val">linkedin.com/in/yourname</div></div>
+        </a>
+        <a class="c-item" href="#">
+          <div class="c-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 9.8a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div><div class="c-label">تلگرام / واتس‌اپ</div><div class="c-val">+98 9XX XXX XXXX</div></div>
+        </a>
+      </div>
+      <div class="c-form">
+        <input class="cf" type="text" placeholder="نام و نام خانوادگی">
+        <input class="cf" type="email" placeholder="آدرس ایمیل">
+        <textarea class="cf" placeholder="پیام شما..."></textarea>
+        <button class="btn-white">ارسال پیام</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>ساخته‌شده با دقت — پرتفولیو کارشناس کمپین دیجیتال © ۱۴۰۳</footer>
+
+</body>
+</html>
